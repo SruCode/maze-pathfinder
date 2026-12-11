@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFS Maze Solver — Shortest Path Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">BFS</span>
+        <div>
+          <h1>Maze Pathfinding Studio</h1>
+          <p class="subtitle">Breadth-First Search shortest-path visualizer on a 2D grid</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-pill">
+          <span class="stat-label">Visited</span>
+          <strong id="visited-count">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Path Length</span>
+          <strong id="path-count">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel controls-panel">
+        <div class="control-group">
+          <span class="group-title">Grid Dimensions</span>
+          <div class="size-row">
+            <label class="field">
+              <span>Rows</span>
+              <input type="number" id="rows-input" min="3" max="25" value="9" />
+            </label>
+            <label class="field">
+              <span>Cols</span>
+              <input type="number" id="cols-input" min="3" max="25" value="11" />
+            </label>
+          </div>
+          <button type="button" id="create-grid-btn" class="btn btn-secondary full-width">
+            Apply Size
+          </button>
+        </div>
+
+        <div class="control-group">
+          <span class="group-title">Paint Tool</span>
+          <div class="tool-grid">
+            <button type="button" class="tool-btn active" data-cell="#" data-tool="#">
+              <span class="swatch swatch-wall"></span>
+              Wall (#)
+            </button>
+            <button type="button" class="tool-btn" data-cell="." data-tool=".">
+              <span class="swatch swatch-open"></span>
+              Open (.)
+            </button>
+            <button type="button" class="tool-btn" data-cell="S" data-tool="S">
+              <span class="swatch swatch-start"></span>
+              Start (S)
+            </button>
+            <button type="button" class="tool-btn" data-cell="E" data-tool="E">
+              <span class="swatch swatch-end"></span>
+              End (E)
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group actions">
+          <button type="button" id="solve-btn" class="btn btn-primary full-width">
+            Find Shortest Path
+          </button>
+          <div class="action-row">
+            <button type="button" id="random-walls-btn" class="btn btn-secondary">
+              Random Walls
+            </button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span class="group-title">Legend</span>
+          <div class="legend-list">
+            <div class="legend-item"><span class="swatch swatch-start"></span> Start</div>
+            <div class="legend-item"><span class="swatch swatch-end"></span> End</div>
+            <div class="legend-item"><span class="swatch swatch-wall"></span> Wall</div>
+            <div class="legend-item"><span class="swatch swatch-visited"></span> Visited</div>
+            <div class="legend-item"><span class="swatch swatch-path"></span> Shortest Path</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel board-panel">
+        <div class="board-header">
+          <p id="status" class="status" role="status">
+            Click or drag across cells to draw walls, then run BFS to find the shortest route.
+          </p>
+        </div>
+
+        <div class="board-scroll">
+          <div id="grid" class="grid" aria-label="Interactive maze grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
